@@ -1,0 +1,553 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>daudgraphic | Digital Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;0,900;1,400;1,600&family=Poppins:ital,wght@0,300;0,400;0,600;1,300;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-light: #c4e8ff;
+    --blue-soft: #c1e7ff;
+    --white: #ffffff;
+    --text-dark: #1a2a3a;
+    --text-mid: #3a5068;
+    --text-light: #5c7a96;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ---- ANIMATED BACKGROUND ---- */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    animation: floatOrb linear infinite;
+  }
+
+  .orb-1 {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, #c4e8ff, #a8d8f5);
+    top: -120px; left: -100px;
+    animation-duration: 18s;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, #c1e7ff, #b0d8f0);
+    top: 30%; right: -80px;
+    animation-duration: 22s;
+    animation-delay: -8s;
+  }
+  .orb-3 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, #d8f0ff, #c4e8ff);
+    bottom: 10%; left: 20%;
+    animation-duration: 15s;
+    animation-delay: -4s;
+  }
+  .orb-4 {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, #e8f6ff, #c1e7ff);
+    top: 60%; left: 60%;
+    animation-duration: 20s;
+    animation-delay: -12s;
+  }
+
+  @keyframes floatOrb {
+    0%   { transform: translate(0, 0) scale(1); }
+    25%  { transform: translate(40px, -30px) scale(1.05); }
+    50%  { transform: translate(-20px, 50px) scale(0.95); }
+    75%  { transform: translate(30px, 20px) scale(1.08); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+
+  /* ---- BUBBLE POPUPS ---- */
+  .bubbles-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bubble {
+    position: absolute;
+    bottom: -60px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(196,232,255,0.4));
+    border: 1px solid rgba(196,232,255,0.6);
+    animation: bubbleRise linear infinite;
+    box-shadow: inset 0 0 10px rgba(255,255,255,0.5);
+  }
+
+  @keyframes bubbleRise {
+    0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { transform: translateY(-110vh) translateX(30px) scale(1.1); opacity: 0; }
+  }
+
+  /* ---- LAYOUT ---- */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    text-align: center;
+    margin-bottom: 70px;
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+  }
+
+  .brand-tag {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    background: rgba(196,232,255,0.4);
+    border: 1px solid rgba(196,232,255,0.8);
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #1a2a3a 0%, #2d6fa4 50%, #1a2a3a 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: var(--text-light);
+    margin-top: 8px;
+  }
+
+  /* ---- SECTION TITLE ---- */
+  .section-question {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 10px;
+    animation: fadeUp 1s ease 0.3s forwards;
+    opacity: 0;
+  }
+
+  .section-desc {
+    font-family: 'Poppins', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 50px;
+    animation: fadeUp 1s ease 0.5s forwards;
+    opacity: 0;
+  }
+
+  /* ---- CARDS ---- */
+  .cards {
+    display: grid;
+    gap: 28px;
+    margin-bottom: 60px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(196,232,255,0.7);
+    border-radius: 24px;
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards;
+  }
+
+  .card:nth-child(1) { animation-delay: 0.6s; }
+  .card:nth-child(2) { animation-delay: 0.9s; }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(196,232,255,0.25) 0%, transparent 60%);
+    border-radius: 24px;
+    pointer-events: none;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px rgba(120,190,240,0.2);
+  }
+
+  .card-number {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 4rem;
+    line-height: 1;
+    color: rgba(196,232,255,0.8);
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-title .icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, #c4e8ff, #90c8f0);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .card-body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 0.92rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  .card-body em {
+    font-style: italic;
+    color: var(--text-light);
+  }
+
+  .feature-list {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .feature-chip {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    background: rgba(196,232,255,0.5);
+    border: 1px solid rgba(150,200,240,0.5);
+    color: var(--text-mid);
+    padding: 5px 14px;
+    border-radius: 100px;
+  }
+
+  /* ---- OUTRO ---- */
+  .outro {
+    text-align: center;
+    animation: fadeUp 0.9s ease 1.2s forwards;
+    opacity: 0;
+  }
+
+  .outro-text {
+    font-family: 'Poppins', sans-serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.97rem;
+    color: var(--text-light);
+    margin-bottom: 28px;
+    line-height: 1.9;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .tiktok-btn, .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    padding: 16px 40px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-width: 240px;
+    justify-content: center;
+  }
+
+  .tiktok-btn {
+    background: linear-gradient(135deg, #1a2a3a, #2d5a7a);
+    color: #c4e8ff;
+    box-shadow: 0 8px 30px rgba(45,90,122,0.25);
+  }
+
+  .wa-btn {
+    background: linear-gradient(135deg, #128c3e, #25d366);
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.25);
+  }
+
+  .tiktok-btn::after, .wa-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    animation: btnShimmer 2.5s infinite;
+  }
+
+  .wa-btn::after { animation-delay: 1.2s; }
+
+  @keyframes btnShimmer {
+    0%   { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  .tiktok-btn:hover, .wa-btn:hover {
+    transform: translateY(-3px);
+  }
+
+  .tiktok-btn:hover { box-shadow: 0 16px 40px rgba(45,90,122,0.35); }
+  .wa-btn:hover     { box-shadow: 0 16px 40px rgba(37,211,102,0.35); }
+
+  .btn-icon {
+    width: 22px; height: 22px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .thank-you {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    margin-top: 50px;
+    background: linear-gradient(135deg, #2d6fa4, #5aaad4, #2d6fa4);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(196,232,255,0.8), transparent);
+    margin: 50px 0;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .wrapper { padding: 40px 16px 60px; }
+    .card { padding: 28px 22px; }
+    .card-number { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Animated background orbs -->
+<div class="bg-canvas">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
+
+<!-- Bubble particles -->
+<div class="bubbles-container" id="bubbles"></div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand-tag">✦ digital services</div>
+    <h1>Hii, Welcome to<br>daudgraphic !!</h1>
+    <p class="subtitle">Solusi digital terpercaya untuk kebutuhan kamu 🚀</p>
+  </header>
+
+  <!-- SECTION QUESTION -->
+  <p class="section-question">daudgraphic menyediakan apa aja sih!?</p>
+  <p class="section-desc">Jadi disini saya menyediakan beberapa layanan, yaitu:</p>
+
+  <!-- CARDS -->
+  <div class="cards">
+
+    <!-- Card 1 -->
+    <div class="card">
+      <span class="card-number">01</span>
+      <div class="card-title">
+        <div class="icon">🎓</div>
+        Akun Belajar ID
+      </div>
+      <p class="card-body">
+        Akun Belajar ID hadir dengan berbagai fitur premium yang sangat berguna buat kamu!
+      </p>
+      <div class="feature-list">
+        <span class="feature-chip">☁️ Google Drive 20GB</span>
+        <span class="feature-chip">🎨 Canva Pro Permanen</span>
+        <span class="feature-chip">📦 Google Workspace Premium</span>
+      </div>
+      <p class="card-body" style="margin-top:14px;">
+        <em>Semua fitur tersedia permanen -- tanpa batas waktu, langsung bisa dipakai!</em>
+      </p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <span class="card-number">02</span>
+      <div class="card-title">
+        <div class="icon">🎵</div>
+        Followers TikTok
+      </div>
+      <p class="card-body">
+        daudgraphic menjual followers TikTok yang cukup beda dari yang lain. Akun yang ngefollow bukan akun bot, foto profil kosong, atau akun orang luar negeri -- melainkan <strong>akun asli orang Indonesia</strong>.
+      </p>
+      <div class="feature-list">
+        <span class="feature-chip">🇮🇩 Akun Asli Indonesia</span>
+        <span class="feature-chip">⏱️ Proses ±24 Jam</span>
+        <span class="feature-chip">🛡️ Anti Shadow Ban</span>
+      </div>
+      <p class="card-body" style="margin-top:14px;">
+        <em>Kenapa butuh proses 24 jam? Ini sistem yang aman -- followers yang datang sekaligus dalam satu waktu bisa membuat akun TikTok kamu sepi atau terkena shadow ban. Jadi prosesnya dibuat bertahap agar akun tetap aman dan sehat.</em>
+      </p>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- OUTRO -->
+  <div class="outro">
+    <p class="outro-text">
+      Mungkin segitu dulu ya guys informasi yang bisa disampaikan di sini.<br>
+      Buat yang mau tau lebih lanjut, bisa langsung DM saja:
+    </p>
+
+    <div class="cta-buttons">
+      <a href="https://www.tiktok.com/@0110d11010?_r=1&_t=ZS-94JnNblTWBs" target="_blank" class="tiktok-btn">
+        <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.05a8.16 8.16 0 004.77 1.52V7.12a4.85 4.85 0 01-1-.43z"/>
+        </svg>
+        @daudgraphic | product
+      </a>
+      <a href="https://wa.me/+6285758293996" target="_blank" class="wa-btn">
+        <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.115.551 4.1 1.516 5.824L.057 23.272a.75.75 0 00.92.921l5.487-1.461A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.712 9.712 0 01-4.953-1.357l-.355-.21-3.676.979.991-3.617-.23-.372A9.712 9.712 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+        </svg>
+        WhatsApp
+      </a>
+    </div>
+
+    <p class="thank-you">Terimakasih !! 🙏</p>
+  </div>
+
+</div>
+
+<script>
+  // Generate bubbles
+  const container = document.getElementById('bubbles');
+  const sizes = [18, 26, 14, 32, 20, 10, 38, 16, 22, 28];
+
+  function createBubble() {
+    const b = document.createElement('div');
+    b.classList.add('bubble');
+    const size = sizes[Math.floor(Math.random() * sizes.length)] + Math.random() * 10;
+    const left = Math.random() * 100;
+    const duration = 8 + Math.random() * 12;
+    const delay = Math.random() * 6;
+    b.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${left}%;
+      animation-duration: ${duration}s;
+      animation-delay: ${delay}s;
+    `;
+    container.appendChild(b);
+    setTimeout(() => b.remove(), (duration + delay) * 1000);
+  }
+
+  // Spawn bubbles periodically
+  for (let i = 0; i < 12; i++) createBubble();
+  setInterval(() => {
+    if (container.children.length < 20) createBubble();
+  }, 1000);
+
+  // Parallax orbs on mouse move (desktop only)
+  document.addEventListener('mousemove', (e) => {
+    const mx = (e.clientX / window.innerWidth - 0.5) * 20;
+    const my = (e.clientY / window.innerHeight - 0.5) * 20;
+    document.querySelectorAll('.orb').forEach((orb, i) => {
+      const factor = (i + 1) * 0.6;
+      orb.style.transform = `translate(${mx * factor}px, ${my * factor}px)`;
+    });
+  });
+</script>
+</body>
+</html>
